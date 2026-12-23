@@ -124,6 +124,7 @@ function render() {
   window.scrollTo(0, 0);
   if (view === 'home') return renderHome();
   if (view === 'parler') return renderParler();
+  if (view === 'quotidien') return renderQuot();
   if (view === 'sons') return renderSons();
   if (view === 'mots') return renderMots();
   if (view === 'verbes') return renderVerbes();
@@ -192,6 +193,8 @@ function renderHome() {
         ${vd === cur && cur >= total ? `<div class="sub center mt">Tu es au bout du contenu construit. La <b style="color:var(--txt)">Semaine 2</b> arrive. 💪</div>` : ''}` : ''}
     </div>
 
+    ${homeMission()}
+
     <div class="card">
       <div class="sub" style="display:flex;justify-content:space-between"><span>Niveau ${L.lv}</span><span>${L.into}/${L.need} XP · 🔥 ${S.streak}</span></div>
       <div class="pbar"><i style="width:${Math.round(L.into / L.need * 100)}%"></i></div>
@@ -206,6 +209,7 @@ function renderHome() {
       <div class="sub">Le parcours te guide ; ici tu farmes quand tu veux.</div>
       <div class="room2 mt">
         <button class="roomb" onclick="setView('parler')">💬<span>Parler</span></button>
+        <button class="roomb" onclick="setView('quotidien')">🗣️<span>Quotidien</span></button>
         <button class="roomb" onclick="setView('sons')">🔊<span>Sons</span></button>
         <button class="roomb" onclick="setView('mots')">🃏<span>Mots</span></button>
         <button class="roomb" onclick="setView('verbes')">⚡<span>Verbes</span></button>
@@ -218,6 +222,19 @@ function renderHome() {
       <div class="sub mt">Bribes : <b style="color:var(--txt)">~3 mois</b> · Conversation simple : <b style="color:var(--txt)">~8-12 mois</b> · Fluide : <b style="color:var(--txt)">~2 ans</b>.
       30 min/jour <b style="color:var(--accent)">+ tes potes marocains</b> — c'est eux, ton avantage. L'app ne les remplace pas.</div>
     </div>`;
+}
+/* La phrase du jour à placer. Volontairement HORS du décompte de la
+   séance : elle se coche dehors, pas dans l'app — et une ligne de
+   plus dans le Jour aurait alourdi la charge quotidienne. */
+function homeMission() {
+  if (typeof QmissionItem !== 'function') return '';
+  const c = QmissionItem(); if (!c) return '';
+  const done = S.quot && S.quot.m && S.quot.m.done;
+  return `<button class="actrow" style="border-color:${done ? '#4ec97e40' : 'var(--accent)'}" onclick="setView('quotidien')">
+    <span class="aic">🎯</span>
+    <span class="abody"><span class="at">${done ? 'Placée aujourd\u2019hui' : 'À placer aujourd\u2019hui'} · ${esc(c.it.fr)}</span>
+    <span class="ad">${esc(c.it.az)} · ${c.it.ar}</span></span>
+    <span class="atick">${done ? '✅' : '▶︎'}</span></button>`;
 }
 function pickDay(n) { viewDay = n; render(); }
 function nextDay() { if (S.parcours.day < PARCOURS.jours.length) S.parcours.day++; viewDay = null; save(); toast('➡️ Jour ' + S.parcours.day); render(); }
