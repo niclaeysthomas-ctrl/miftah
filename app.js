@@ -7,7 +7,9 @@
 const DAY = 86400000;
 const todayStr = () => new Date().toISOString().slice(0, 10);
 const yest = () => new Date(Date.now() - DAY).toISOString().slice(0, 10);
-const NEW_PER_DAY = 12;
+/* Remplacé par newPerDay() (banque.js) : c'est lui qui règle le rythme.
+   Valeur de repli si la banque n'est pas chargée. */
+const NEW_PER_DAY = 5;
 const SON_PALIERS = 4;          // un son se travaille sur 4 jours minimum
 const GOAL_CARDS = 15;
 
@@ -85,7 +87,8 @@ function sonsMastered() { return SONS.filter(s => sonProg(s.ar).n >= SON_PALIERS
 function cardState(i) { return S.cards[i] || { ease: 2.5, interval: 0, reps: 0, due: 0, introduced: false }; }
 function dueCards() { const now = Date.now(); const o = []; for (const i in S.cards) { const c = S.cards[i]; if (c.introduced && c.due <= now) o.push(+i); } return o; }
 function newAvailable(unl) {
-  const cap = unl ? Infinity : Math.max(0, NEW_PER_DAY - S.newToday);
+  const parJour = (typeof newPerDay === 'function') ? newPerDay() : NEW_PER_DAY;
+  const cap = unl ? Infinity : Math.max(0, parJour - S.newToday);
   const o = [];
   for (let i = 0; i < MOTS.length && o.length < cap; i++) if (!S.cards[i] || !S.cards[i].introduced) o.push(i);
   return o;
@@ -126,7 +129,7 @@ function render() {
   if (view === 'parler') return renderParler();
   if (view === 'quotidien') return renderQuot();
   if (view === 'sons') return renderSons();
-  if (view === 'mots') return renderMots();
+  if (view === 'mots') return (typeof renderBanque === 'function') ? renderBanque() : renderMots();
   if (view === 'verbes') return renderVerbes();
   if (view === 'ecrire') return renderEcrire();
   if (view === 'fusha') return renderFusha();
@@ -975,7 +978,21 @@ function startPhrase(kind,id){
   } else {
     targets=b.items.map(s=>({fr:s.fr,az:s.az,ar:s.ar}));
   }
-  P={kind,b,targets,phase:'discover',i:0,quiz:null,qk:0,correct:0,answered:false,shown:false};
+  /* ⚠️ Le Jour 1 présentait 11 expressions d'affilée (4 + 7) : c'est
+     ce qu'il a trouvé trop lourd. Un passage ne montre plus que
+     `rythme` nouveautés, et le suivant REPREND où il s'est arrêté
+     au lieu de tout rejouer. Le quiz ne porte que sur ce qui a été
+     découvert dans ce passage. */
+  const parJour = (typeof newPerDay === 'function') ? newPerDay() : NEW_PER_DAY;
+  const vus = (typeof BQ === 'function') ? (BQ().blocs[b.id] || 0) : 0;
+  let depart = vus >= targets.length ? 0 : vus;          // tout vu → on recommence au début
+  const reste = targets.length - depart;
+  const lot = Math.min(parJour, reste);
+  const coupe = lot < reste;
+  const tous = targets;
+  if (coupe || depart) targets = targets.slice(depart, depart + lot);
+  P={kind,b,targets,phase:'discover',i:0,quiz:null,qk:0,correct:0,answered:false,shown:false,
+     depart,lot,total:tous.length,coupe,tous};
   window.scrollTo(0,0); renderPhrase();
 }
 function phraseStem(){
@@ -990,6 +1007,7 @@ function renderPhrase(){
     const t=P.targets[P.i]; P.shown=false;
     app.innerHTML=`
       <div class="qmeta"><span>${P.kind==='moule'?'🧱':'🗣️'} ${P.b.t}</span><span>Découverte ${P.i+1}/${P.targets.length}</span></div>
+      ${P.coupe?`<div class="sub mb" style="font-size:12px">${P.lot} sur ${P.total} ce passage — le reste t'attend, rien ne se perd.</div>`:''}
       ${phraseStem()}
       <div class="flash" onclick="phraseFlip()">
         <div class="theme">Comment on dit…</div>
@@ -1026,7 +1044,16 @@ function phraseFlip(){
     <div class="srsrow" style="grid-template-columns:1fr 1fr"><button class="again" onclick="phraseAgain()">À revoir</button><button class="easy" onclick="phraseNext()">Je l'ai ✓</button></div>`;
 }
 function phraseAgain(){ P.targets.push(P.targets[P.i]); phraseNext(); }
-function phraseNext(){ P.i++; renderPhrase(); }
+function phraseNext(){
+  /* ce qui vient d'être découvert tombe dans la banque, et le bloc
+     retient jusqu'où il est allé */
+  const t=P.targets[P.i];
+  if(t && typeof bqDepose==='function') bqDepose(t.az,t.ar);
+  if(typeof BQ==='function' && P.i < P.lot){
+    const b=BQ(); b.blocs[P.b.id]=Math.max(b.blocs[P.b.id]||0, P.depart+P.i+1); save();
+  }
+  P.i++; renderPhrase();
+}
 /* Toutes les phrases de tous les blocs, pour aller chercher des
    distracteurs AILLEURS que dans le bloc en cours. */
 function phraseCorpus(){

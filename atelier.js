@@ -27,6 +27,131 @@ window.ATELIER = {};
 window.ATELIER.decomp = {
 
 /* --- les formules à Dieu --- */
+/* --- LE SOCLE : les mots et blocs du parcours (data.js) ---
+   Les clés reprennent l'arabizi exact de MOTS et de BLOCS. */
+'salam 3likum': {
+  m:[{ar:'سلام',pr:'salam',fr:'paix',r:'س ل م'},{ar:'عليـ',pr:'3li',fr:'sur'},{ar:'ـكم',pr:'kum',fr:'vous'}],
+  lit:"paix sur-vous", r:['س ل م'],
+  mnemo:"Trois pièces, pas un bloc. <b>salam</b> سلام (la paix) + <b>3la</b> على (sur) + <b>-kum</b> كم (vous). Le <b>-kum</b> est un pluriel : on salue la personne <i>et</i> les siens, même si elle est seule.<br>La réponse renverse l'ordre : <b>wa 3likum salam</b> وعليكم السلام — « et sur vous la paix ». C'est un échange symétrique, pas un mot de passe.",
+  pont:"« Faire des <b>salamalecs</b> » en français vient de cette formule : les politesses qui n'en finissent pas."
+},
+'salam': {
+  m:[{ar:'سلام',pr:'salam',fr:'paix',r:'س ل م'}],
+  lit:"paix", r:['س ل م'],
+  mnemo:"La version courte entre jeunes, comme « salut ». Racine س ل م = être intact : <b>islam</b> (s'en remettre), <b>muslim</b>, <b>bslama</b> (au revoir), <b>slama</b> (le salut)."
+},
+'sba7 lkhir': {
+  m:[{ar:'صباح',pr:'sba7',fr:'matin',r:'ص ب ح'},{ar:'الخير',pr:'lkhir',fr:'le bien',r:'خ ي ر'}],
+  lit:"matin du-bien", r:['ص ب ح','خ ي ر'],
+  mnemo:"Ce n'est pas « bonjour », c'est « <b>matin de bien</b> ». On te répond <b>sba7 nnur</b> صباح النور — « matin de lumière ». La réponse monte d'un cran : du bien vers la lumière.<br>Racine ص ب ح → <b>misbah</b> مصباح (la lampe) : ce qui fait le matin."
+},
+'msa lkhir': {
+  m:[{ar:'مسا',pr:'msa',fr:'soir',r:'م س و'},{ar:'الخير',pr:'lkhir',fr:'le bien',r:'خ ي ر'}],
+  lit:"soir du-bien", r:['م س و','خ ي ر'],
+  mnemo:"Même moule que <b>sba7 lkhir</b> : on change juste le moment. Et même réponse montante : <b>msa nnur</b> مسا النور."
+},
+'labas ?': {
+  m:[{ar:'لا',pr:'la',fr:'pas de'},{ar:'باس',pr:'bas',fr:'mal, dommage',r:'ب أ س'}],
+  lit:"pas-de mal ?", r:['ب أ س'],
+  mnemo:"Littéralement « <b>pas de mal ?</b> ». On ne demande pas si ça va bien, on demande s'il n'y a rien de mauvais. Et la réponse est le même mot : <b>labas</b> = « pas de mal ».<br>Racine ب أ س → <b>ba2s</b> بأس (le mal, la rigueur), et <b>ba2is</b> (misérable)."
+},
+'labas': {
+  m:[{ar:'لا',pr:'la',fr:'pas de'},{ar:'باس',pr:'bas',fr:'mal',r:'ب أ س'}],
+  lit:"pas-de mal", r:['ب أ س'],
+  mnemo:"Question et réponse sont le mot identique : seule l'intonation change. Comme le français « ça va ? — ça va »."
+},
+'bikhir': {
+  m:[{ar:'بـ',pr:'bi',fr:'en, avec'},{ar:'خير',pr:'khir',fr:'bien',r:'خ ي ر'}],
+  lit:"en-bien", r:['خ ي ر'],
+  mnemo:"Même <b>khir</b> خير que dans <i>sba7 lkhir</i>. Être « en bien » = aller bien. Et <b>khir</b> sert aussi à comparer : <b>khir men</b> = mieux que."
+},
+'shukran': {
+  m:[{ar:'شكر',pr:'shukr',fr:'remerciement',r:'ش ك ر'},{ar:'ـاً',pr:'an',fr:'(complément de manière)'}],
+  lit:"[en] remerciement", r:['ش ك ر'],
+  mnemo:"Le <b>-an</b> final est une marque de cas, l'accusatif : il transforme le nom en complément. <i>Shukran</i> = « [je dis ceci] en remerciement ». Tu retrouves ce -an dans <b>3afwan</b> عفواً (de rien), <b>ahlan</b> أهلاً (bienvenue), <b>marhaban</b> مرحباً."
+},
+'3afak': {
+  m:[{ar:'عفا',pr:'3afa',fr:'pardonner, dispenser',r:'ع ف و'},{ar:'ـك',pr:'k',fr:'toi'}],
+  lit:"qu’il te dispense", r:['ع ف و'],
+  mnemo:"Ce n'est pas « s'il te plaît » : c'est « <b>que tu sois excusé</b> ». On s'excuse du dérangement <i>avant</i> de demander. Au féminin <b>3afik</b>.<br>Racine ع ف و → <b>3afwan</b> عفواً (de rien, pardon) et <b>3afya</b> عافية (la santé, la vigueur)."
+},
+'smeh li': {
+  m:[{ar:'سمح',pr:'smeh',fr:'permets, pardonne',r:'س م ح'},{ar:'ليـ',pr:'li',fr:'à moi'}],
+  lit:"pardonne à-moi", r:['س م ح'],
+  mnemo:"Racine س م ح = être tolérant, permettre → <b>samih</b> سامح (indulgent), <b>tasamuh</b> تسامح (la tolérance). Demander pardon, c'est demander de l'indulgence."
+},
+'bslama': {
+  m:[{ar:'بـ',pr:'b',fr:'avec'},{ar:'السلامة',pr:'slama',fr:'le salut, l’intégrité',r:'س ل م'}],
+  lit:"avec-le-salut", r:['س ل م'],
+  mnemo:"« Va avec le salut » — on souhaite que l'autre arrive intact. Même racine que <b>salam</b> et <b>3la slamtek</b> : toute la politesse marocaine tourne autour de l'idée d'être entier."
+},
+'marhba': {
+  m:[{ar:'مرحبا',pr:'mer7ba',fr:'[il y a] de la place',r:'ر ح ب'}],
+  lit:"de-l’espace-large", r:['ر ح ب'],
+  mnemo:"Racine ر ح ب = être vaste. Accueillir, c'est déclarer qu'il y a de la place. Le mot complet est <b>mer7ba bik</b> : « de la place pour toi »."
+},
+'kif dayr ?': {
+  m:[{ar:'كيف',pr:'kif',fr:'comment'},{ar:'داير',pr:'dayr',fr:'faisant',r:'د و ر'}],
+  lit:"comment faisant", r:['د و ر'],
+  mnemo:"Littéralement « comment es-tu <b>faisant</b> » — encore un participe, comme <i>kayn</i>, <i>ghadi</i>, <i>jay</i>. Féminin <b>dayra</b> دايرة, et l'accord s'entend tout de suite : à une femme, <i>kif dayra</i>.<br>Racine د و ر = tourner → <b>dar</b> دار (la maison, ce qui entoure), <b>dawra</b> دورة (un tour, un cycle)."
+},
+'smiti...': {
+  m:[{ar:'سمية',pr:'smiya',fr:'nom',r:'س م و'},{ar:'ـتي',pr:'ti',fr:'mon'}],
+  lit:"mon-nom [est]", r:['س م و'],
+  mnemo:"L'arabe n'a pas besoin du verbe « être » au présent : <i>smiti Thomas</i> = « mon nom Thomas ». Le russe fait pareil. Racine س م و → <b>ism</b> اسم (le nom), et le <b>sm</b> de <b>bismillah</b>."
+},
+'ana men fransa': {
+  m:[{ar:'أنا',pr:'ana',fr:'moi'},{ar:'من',pr:'men',fr:'de'},{ar:'فرنسا',pr:'fransa',fr:'France'}],
+  lit:"moi de France", r:[],
+  mnemo:"Trois mots, pas de verbe. <b>men</b> من marque l'origine partout : <i>men Paris</i>, <i>men daba</i> (à partir de maintenant), <i>men be3d</i> (après)."
+},
+'shnu / ash': {
+  m:[{ar:'أش',pr:'ash',fr:'quoi'},{ar:'نو',pr:'nu',fr:'lui, c’est'}],
+  lit:"quoi c’est", r:[],
+  mnemo:"<b>ash</b> أش est la brique de toutes les questions marocaines : <b>sh7al</b> (quoi-état = combien), <b>shkun</b> (quoi-est = qui), <b>3lash</b> (sur-quoi = pourquoi), <b>kifash</b> (comment-quoi), <b>fuqash</b> (sur-quoi = quand), <b>wesh</b> (est-ce que). Six mots pour une seule brique."
+},
+'shkun': {
+  m:[{ar:'أش',pr:'ash',fr:'quoi'},{ar:'كون',pr:'kun',fr:'être',r:'ك و ن'}],
+  lit:"quoi-est", r:['ك و ن'],
+  mnemo:"« Quelle chose est [celle-là] » → qui. L'arabe pose la question de l'identité avec le verbe être, là où le français a un mot dédié."
+},
+'fin / win': {
+  m:[{ar:'فـ',pr:'f',fr:'dans'},{ar:'أين',pr:'ayn',fr:'où'}],
+  lit:"dans-où", r:[],
+  mnemo:"Contraction de <b>f</b> + <b>ayn</b> أين (où, en classique). Le français double pareil : « <b>d</b>'où », « par où »."
+},
+'3lash': {
+  m:[{ar:'على',pr:'3la',fr:'sur'},{ar:'أش',pr:'ash',fr:'quoi'}],
+  lit:"sur-quoi", r:[],
+  mnemo:"Exactement « <b>pour</b>-quoi » en français, ou l'anglais <i>what for</i>. Préposition + interrogatif : les trois langues demandent la cause de la même façon."
+},
+'kifash': {
+  m:[{ar:'كيف',pr:'kif',fr:'comment'},{ar:'أش',pr:'ash',fr:'quoi'}],
+  lit:"comment-quoi", r:[],
+  mnemo:"<b>kif</b> seul sert aussi à comparer : <b>kif kif</b> كيف كيف = « comme comme » = pareil — passé tel quel dans le français familier."
+},
+'kan3ref': {
+  m:[{ar:'كا',pr:'ka',fr:'(présent)'},{ar:'نـ',pr:'n',fr:'je'},{ar:'عرف',pr:'3ref',fr:'savoir',r:'ع ر ف'}],
+  lit:"en-train-de-je-sais", r:['ع ر ف'],
+  mnemo:"Le train à trois wagons du présent marocain : <b>ka</b> + personne + racine. Change le wagon du milieu : <b>ka-t-3ref</b> (tu sais), <b>ka-y-3ref</b> (il sait), <b>ka-n-3erfu</b> (nous savons)."
+},
+'ma kan3refsh': {
+  m:[{ar:'ما',pr:'ma',fr:'ne'},{ar:'كا',pr:'ka',fr:'(présent)'},{ar:'نـ',pr:'n',fr:'je'},{ar:'عرف',pr:'3ref',fr:'savoir',r:'ع ر ف'},{ar:'ـش',pr:'sh',fr:'pas'}],
+  lit:"ne en-train-de-je-sais pas", r:['ع ر ف'],
+  mnemo:"La négation vient <b>encadrer</b> tout le train : <i>ma</i> devant, <i>-sh</i> derrière. Exactement « <b>ne</b> … <b>pas</b> » en français. Les deux langues ont inventé cette pince chacune de leur côté."
+},
+'3ndi lwqt': {
+  m:[{ar:'عند',pr:'3nd',fr:'chez'},{ar:'ـي',pr:'i',fr:'moi'},{ar:'الوقت',pr:'lweqt',fr:'le temps',r:'و ق ت'}],
+  lit:"chez-moi le-temps", r:['و ق ت'],
+  mnemo:"L'arabe n'a pas de verbe « avoir » : il dit « <b>chez moi</b> le temps ». Change le pronom et tu conjugues : <b>3ndek</b> (tu as), <b>3ndu</b> (il a), <b>3ndna</b> (nous avons).<br>Racine و ق ت → <b>mu2aqqat</b> مؤقت (temporaire), <b>tawqit</b> توقيت (l'horaire)."
+},
+'ma 3ndish flus': {
+  m:[{ar:'ما',pr:'ma',fr:'ne'},{ar:'عند',pr:'3nd',fr:'chez'},{ar:'ـي',pr:'i',fr:'moi'},{ar:'ـش',pr:'sh',fr:'pas'},{ar:'فلوس',pr:'flus',fr:'argent'}],
+  lit:"ne chez-moi pas argent", r:[],
+  pont:"<b>flouze</b> en français d'argot vient de فلوس <i>flus</i> — pluriel de <i>fels</i>, une petite pièce de cuivre.",
+  mnemo:"Le <b>-sh</b> se colle au pronom, pas au verbe : <i>3ndi</i> → <i>ma-3ndi-sh</i>. Tout le bloc « avoir » se nie d'un coup."
+},
+
 'bismillah': {
   m:[{ar:'بـ',pr:'bi',fr:'avec / au nom de'},{ar:'سم',pr:'sm',fr:'nom',r:'س م و'},{ar:'الله',pr:'llah',fr:'Dieu'}],
   lit:"au-nom-de Dieu", r:['س م و'],
@@ -624,4 +749,32 @@ window.ATELIER.emprunts = [
 ];
 
 /* index : une expression a-t-elle une décomposition ? */
-window.ATELIER.a = function (az) { return !!window.ATELIER.decomp[az]; };
+/* Recherche tolérante : les mêmes expressions s'écrivent avec des
+   espaces, une ponctuation ou une casse différentes selon le fichier
+   (MOTS, BLOCS, QUOT). On cherche la clé exacte, puis une clé
+   normalisée, puis le script arabe. */
+window.ATELIER.norm = function (s) {
+  return (s || '').toLowerCase().replace(/[.…?!,]/g, '').replace(/\s*\/\s*/g, ' / ').replace(/\s+/g, ' ').trim();
+};
+window.ATELIER._idx = null;
+window.ATELIER.find = function (az, ar) {
+  const D = window.ATELIER.decomp;
+  if (az && D[az]) return D[az];
+  if (!window.ATELIER._idx) {
+    const ix = { az: {}, ar: {} };
+    for (const k in D) {
+      ix.az[window.ATELIER.norm(k)] = D[k];
+      const pieces = D[k].m.map(p => p.ar).join(' ');
+      if (pieces) ix.ar[pieces.replace(/[ـ\s]/g, '')] = D[k];
+    }
+    window.ATELIER._idx = ix;
+  }
+  const ix = window.ATELIER._idx;
+  const n = window.ATELIER.norm(az);
+  if (ix.az[n]) return ix.az[n];
+  /* « ah / iyeh » dans MOTS, « iyeh » dans l'Atelier : on tente chaque variante */
+  for (const part of n.split(' / ')) if (ix.az[part.trim()]) return ix.az[part.trim()];
+  if (ar) { const a = ar.replace(/[ـ\s]/g, ''); if (ix.ar[a]) return ix.ar[a]; }
+  return null;
+};
+window.ATELIER.a = function (az, ar) { return !!window.ATELIER.find(az, ar); };

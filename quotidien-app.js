@@ -147,7 +147,8 @@ function Qspeak(kind, k) {
 let QSC = null, QRAC = null;
 function QopenScene(i) {
   QSC = i; const sc = QUOT.scenes[i], q = QS();
-  sc.items.forEach((it, k) => { q.vu[sc.id + ':' + k] = 1; });
+  sc.items.forEach((it, k) => { q.vu[sc.id + ':' + k] = 1;
+    if (typeof bqAdd === 'function') bqAdd('q:' + sc.id + ':' + k, true); });
   save();
   window.scrollTo(0, 0);
   app.innerHTML = `
@@ -266,11 +267,11 @@ function QopenJournal() {
    rejoué le bug bidi de l'Atelier d'écriture : la ligne s'affiche
    de gauche à droite et le numéro 1 se retrouve du mauvais côté.
    ============================================================ */
-function Qdec(az) { return (window.ATELIER && ATELIER.decomp[az]) || null; }
+function Qdec(az, ar) { return (window.ATELIER && ATELIER.find(az, ar)) || null; }
 function QracIdx(r) { return (window.ATELIER ? ATELIER.racines.findIndex(x => x.r === r) : -1); }
 
-function QdecHtml(az) {
-  const d = Qdec(az); if (!d) return '';
+function QdecHtml(az, ar) {
+  const d = Qdec(az, ar); if (!d) return '';
   const pieces = d.m.map((p, i) => `
     <div class="piece">
       <span class="pn">${i + 1}</span>
