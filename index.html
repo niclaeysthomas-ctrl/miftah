@@ -213,6 +213,21 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:n
 .ftab td{border-bottom:1px solid var(--line);padding:9px 5px;vertical-align:top}
 .ftab td.fnum{color:var(--blue);font-weight:900;width:30px}
 .ftab td.center{text-align:center}
+/* L'Atelier — décomposition (modèle Hanly) */
+.dec{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-top:9px}
+.dec .declab{font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;font-weight:800;margin-bottom:7px}
+.piece{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.piece:last-of-type{border-bottom:none}
+.piece .pn{width:18px;flex:0 0 auto;font-size:11px;font-weight:900;color:var(--dim);text-align:center}
+.piece .pa{flex:0 0 auto;min-width:62px;text-align:right;font-size:23px;color:var(--accent);line-height:1.6}
+.piece .pb{flex:1;min-width:0;font-size:13px}
+.piece .pb b{font-weight:800}
+.piece .pb small{display:block;color:var(--muted);font-size:12px}
+.rac{display:inline-block;background:#5b9bd51f;color:var(--blue);border:1px solid #5b9bd544;border-radius:8px;
+  padding:2px 9px;font-weight:800;font-size:13px;letter-spacing:2px;unicode-bidi:isolate}
+button.rac:active{transform:scale(.97)}
+.dec .lit{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.dec .lit b{color:var(--txt)}
 </style>
 </head>
 <body>
@@ -241,9 +256,10 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit;background:n
 
 <script src="data.js?v=4"></script>
 <script src="quotidien.js?v=1"></script>
+<script src="atelier.js?v=1"></script>
 <script src="fusha.js?v=1"></script>
 <script src="app.js?v=9"></script>
 <script src="fusha-app.js?v=1"></script>
-<script src="quotidien-app.js?v=1"></script>
+<script src="quotidien-app.js?v=2"></script>
 </body>
 </html>

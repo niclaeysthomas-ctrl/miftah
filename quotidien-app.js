@@ -80,6 +80,8 @@ function renderQuot() {
       <div class="expl">${Qbidi(c.it.quand)}</div>
       ${c.it.rep ? `<div class="sub mt">↩︎ On te répondra <b style="color:var(--txt)">${esc(c.it.rep.az)}</b> <span class="ar">${c.it.rep.ar}</span> — ${esc(c.it.rep.fr)}</div>` : ''}
       <div class="center"><button class="spk" onclick="Qspeak('m')">🔊</button></div>
+      ${Qdec(c.it.az) ? `<button class="btn sec" id="decbM" style="font-size:13px;padding:9px" onclick="QtoggleDec('M')">🔍 Décomposer</button>
+        <div id="decM" hidden>${QdecHtml(c.it.az)}</div>` : ''}
       ${done
         ? `<div class="expl center" style="border-color:var(--good)">✅ Sortie dans la vraie vie aujourd’hui.</div>
            <button class="btn ghost mt" onclick="QmissionAutre()">Tirer une autre expression</button>`
@@ -108,6 +110,16 @@ function renderQuot() {
       <div class="body"><div class="t">Les petits mots</div><div class="d">Les ${QUOT.mots.length} outils qui tiennent les phrases</div></div>
       <div class="badge zero">${QUOT.mots.length}</div></button>
 
+    <button class="tile" onclick="QopenRacines()">
+      <div class="ic">🌱</div>
+      <div class="body"><div class="t">Les racines</div><div class="d">Trois consonnes = une idée, et dix mots d’un coup</div></div>
+      <div class="badge zero">${window.ATELIER ? ATELIER.racines.length : 0}</div></button>
+
+    <button class="tile" onclick="QopenEmprunts()">
+      <div class="ic">🎁</div>
+      <div class="body"><div class="t">Déjà dans ta bouche</div><div class="d">Les mots français qui viennent de l’arabe</div></div>
+      <div class="badge zero">${window.ATELIER ? ATELIER.emprunts.length : 0}</div></button>
+
     <button class="tile" onclick="QopenCles()">
       <div class="ic">🔑</div>
       <div class="body"><div class="t">Lire la prononciation</div><div class="d">Ce que valent 3, 7, 9, kh et gh</div></div>
@@ -128,10 +140,11 @@ function Qspeak(kind, k) {
   if (kind === 's' && QSC) { const it = QUOT.scenes[QSC].items[k]; if (it) speak(it.ar); return; }
   if (kind === 'w') { const m = QUOT.mots[k]; if (m) speak(m.ar); return; }
   if (kind === 'r' && QSC) { const it = QUOT.scenes[QSC].items[k]; if (it && it.rep) speak(it.rep.ar); return; }
+  if (kind === 'rac' && QRAC != null) { const m = ATELIER.racines[QRAC].mots[k]; if (m) speak(m.ar); return; }
 }
 
 /* ---------- une scène ---------- */
-let QSC = null;
+let QSC = null, QRAC = null;
 function QopenScene(i) {
   QSC = i; const sc = QUOT.scenes[i], q = QS();
   sc.items.forEach((it, k) => { q.vu[sc.id + ':' + k] = 1; });
@@ -155,6 +168,8 @@ function QopenScene(i) {
           <span class="ar">${it.rep.ar}</span> · ${esc(it.rep.az)} — ${esc(it.rep.fr)}
           <button class="spk sm" onclick="Qspeak('r',${k})">🔊</button></div>` : ''}
         ${it.note ? `<div class="fn" style="border-top:none;padding-top:2px">💡 ${Qbidi(it.note)}</div>` : ''}
+        ${Qdec(it.az) ? `<button class="btn sec" id="decb${k}" style="font-size:13px;padding:9px" onclick="QtoggleDec(${k})">🔍 Décomposer</button>
+          <div id="dec${k}" hidden>${QdecHtml(it.az)}</div>` : ''}
       </div>`).join('')}
     <button class="btn" onclick="QstartDrill(${i})">M’entraîner sur cette scène</button>
     <button class="btn sec" onclick="QmissionDepuis(${i})">🎯 Prendre une de ces phrases en mission</button>
@@ -243,6 +258,111 @@ function QopenJournal() {
    plus important est le type 3 : on donne la SITUATION, il faut
    trouver la phrase. C'est exactement le geste de la vraie vie.
    ============================================================ */
+/* ============================================================
+   L'ATELIER — décomposer une expression (modèle Hanly)
+   Une expression figée n'est pas un bloc : c'est un assemblage.
+   On montre les pièces dans l'ORDRE DE LECTURE ARABE (de droite
+   à gauche), numérotées — en colonne, parce qu'une rangée aurait
+   rejoué le bug bidi de l'Atelier d'écriture : la ligne s'affiche
+   de gauche à droite et le numéro 1 se retrouve du mauvais côté.
+   ============================================================ */
+function Qdec(az) { return (window.ATELIER && ATELIER.decomp[az]) || null; }
+function QracIdx(r) { return (window.ATELIER ? ATELIER.racines.findIndex(x => x.r === r) : -1); }
+
+function QdecHtml(az) {
+  const d = Qdec(az); if (!d) return '';
+  const pieces = d.m.map((p, i) => `
+    <div class="piece">
+      <span class="pn">${i + 1}</span>
+      <span class="pa ar">${p.ar}</span>
+      <span class="pb"><b>${esc(p.pr)}</b><small>${esc(p.fr)}</small></span>
+      ${p.r ? `<span class="rac ar">${p.r}</span>` : ''}
+    </div>`).join('');
+  /* une racine sans fiche reste affichée — elle informe même sans
+     famille à ouvrir ; seule la version cliquable change. */
+  const racs = (d.r || []).map(r => { const i = QracIdx(r);
+    return i < 0 ? `<span class="rac ar">${r}</span>`
+                 : `<button class="rac ar" onclick="QopenRacine(${i})">${r}</button>`; }).join(' ');
+  return `<div class="dec">
+    <div class="declab">Les pièces, dans l’ordre de lecture (droite → gauche)</div>
+    ${pieces}
+    ${d.lit && d.lit !== '—' ? `<div class="lit">Mot à mot : <b>${esc(d.lit)}</b></div>` : ''}
+    ${racs ? `<div class="mt" style="font-size:12.5px;color:var(--muted)">Racines : ${racs} <span style="font-size:11px">— touche pour voir la famille</span></div>` : ''}
+    ${d.mnemo ? `<div class="expl" style="border-color:var(--blue)">🧠 ${Qbidi(d.mnemo)}</div>` : ''}
+    ${d.pont ? `<div class="expl" style="border-color:var(--good)">🇫🇷 ${Qbidi(d.pont)}</div>` : ''}
+    ${d.sur === false ? `<div class="fn" style="color:var(--accent)">⚠︎ Étymologie discutée : ce qui précède est l’hypothèse la plus courante, pas un fait établi.</div>` : ''}
+  </div>`;
+}
+function QtoggleDec(k) {
+  const el = document.getElementById('dec' + k), b = document.getElementById('decb' + k);
+  if (!el) return;
+  el.hidden = !el.hidden;
+  if (b) b.textContent = el.hidden ? '🔍 Décomposer' : '▲ Replier';
+}
+
+/* ---------- les racines ---------- */
+function QopenRacines() {
+  window.scrollTo(0, 0);
+  app.innerHTML = `
+    <div class="qmeta"><span>🌱 Les racines</span><span>${ATELIER.racines.length}</span></div>
+    <div class="card" style="border-color:var(--accent)">
+      <h2 style="font-size:16px">Trois consonnes = une idée</h2>
+      <div class="sub mt">C’est l’économie de l’arabe, et elle n’a pas d’équivalent en français.
+      Prends <b class="ar" style="color:var(--blue)">ك ت ب</b> (k-t-b), l’idée d’écrire. Coulée dans des moules,
+      elle donne <b>ktab</b> كتاب (livre), <b>katib</b> كاتب (écrivain), <b>mektab</b> مكتب (bureau),
+      <b>mektaba</b> مكتبة (bibliothèque), <b>mektub</b> مكتوب (ce qui est écrit → le destin).
+      <b style="color:var(--txt)">Une racine apprise, c’est dix mots désamorcés.</b></div>
+      <div class="sub mt">Le module 📜 Fuṣḥā va plus loin sur les moules eux-mêmes (salle ⚙️ La machine).
+      Ici, on reste sur les racines que tu croises déjà en parlant.</div>
+    </div>
+    ${ATELIER.racines.map((x, i) => `<button class="tile" onclick="QopenRacine(${i})">
+      <div class="ic ar" style="font-size:17px;letter-spacing:1px">${x.r}</div>
+      <div class="body"><div class="t">${esc(x.idee)}</div><div class="d">${esc(x.pr)} · ${x.mots.length} mots</div></div>
+      <div class="badge zero">${x.mots.length}</div></button>`).join('')}
+    <button class="btn ghost mt" onclick="setView('quotidien')">← Retour</button>`;
+}
+function QopenRacine(i) {
+  QRAC = i;
+  const x = ATELIER.racines[i];
+  window.scrollTo(0, 0);
+  app.innerHTML = `
+    <div class="qmeta"><span>🌱 Racine</span><span>${esc(x.pr)}</span></div>
+    <div class="card" style="border-color:var(--blue)">
+      <div class="center"><div class="ar" style="font-size:46px;color:var(--blue);letter-spacing:6px">${x.r}</div>
+      <div style="font-size:17px;font-weight:800;margin-top:4px">${esc(x.idee)}</div></div>
+    </div>
+    ${x.mots.map((m, k) => `<div class="vrow">
+      <span class="vg ar">${m.ar}</span>
+      <span class="vfr">${esc(m.az)}<div class="sub" style="font-weight:600">${esc(m.fr)}</div></span>
+      <button class="spk sm" onclick="Qspeak('rac',${k})">🔊</button></div>`).join('')}
+    ${x.pont ? `<div class="expl" style="border-color:var(--good)">🇫🇷 ${Qbidi(x.pont)}</div>` : ''}
+    ${x.note ? `<div class="expl" style="border-color:var(--blue)">🧠 ${Qbidi(x.note)}</div>` : ''}
+    <button class="btn ghost mt" onclick="QopenRacines()">← Toutes les racines</button>`;
+}
+
+/* ---------- l'arabe déjà dans sa bouche ---------- */
+function QopenEmprunts() {
+  window.scrollTo(0, 0);
+  app.innerHTML = `
+    <div class="qmeta"><span>🎁 Déjà dans ta bouche</span><span>${ATELIER.emprunts.length}</span></div>
+    <div class="card" style="border-color:var(--accent)">
+      <h2 style="font-size:16px">Tu parles arabe depuis l’enfance</h2>
+      <div class="sub mt">Le français a emprunté des centaines de mots à l’arabe, surtout par l’Espagne, l’Italie
+      et les sciences médiévales. Ce ne sont pas des curiosités : ce sont des mots que tu possèdes déjà,
+      avec leur forme arabe à deux doigts de la tienne.</div>
+    </div>
+    ${ATELIER.emprunts.map(e => `<div class="fex">
+      <div style="display:flex;align-items:baseline;gap:9px">
+        <b style="font-size:16px">${esc(e.fr)}</b>
+        <span style="color:var(--muted)">←</span>
+        <span class="ar" style="font-size:22px;color:var(--accent)">${e.ar}</span>
+        <b style="color:var(--accent);font-size:13px">${esc(e.az)}</b>
+      </div>
+      <div class="ff" style="margin-top:3px">${esc(e.via)}</div>
+    </div>`).join('')}
+    <button class="btn ghost mt" onclick="setView('quotidien')">← Retour</button>`;
+}
+
 let QD = null;
 function QcorpusAutres(scId) {
   return QUOT.corpus().filter(c => c.sc !== scId);
