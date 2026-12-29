@@ -9,7 +9,7 @@ const todayStr = () => new Date().toISOString().slice(0, 10);
 const yest = () => new Date(Date.now() - DAY).toISOString().slice(0, 10);
 /* Remplacé par newPerDay() (banque.js) : c'est lui qui règle le rythme.
    Valeur de repli si la banque n'est pas chargée. */
-const NEW_PER_DAY = 5;
+const NEW_PER_DAY = 3;
 const SON_PALIERS = 4;          // un son se travaille sur 4 jours minimum
 const GOAL_CARDS = 15;
 
@@ -962,10 +962,15 @@ function renderParler(){
 function tileBloc(b){
   const n=b.kind==='moule'?(b.slots.length+(b.neg?1:0)):b.items.length;
   const sub=b.kind==='moule'?`<span class="ar" style="color:var(--accent)">${b.stem.ar}</span> ${b.stem.az} ___ · ${n} phrases`:`${n} expressions`;
-  return `<button class="tile" onclick="FROM_SESSION=false;startPhrase('${b.kind}','${b.id}')">
+  /* Les blocs sont scindés : il faut voir d'un coup d'œil lesquels
+     restent à ouvrir, sinon les parts non placées dans le parcours
+     disparaissent silencieusement. */
+  const vu = (typeof bqBlocVu==='function') ? bqBlocVu(b) : 0;
+  const fini = vu >= n;
+  return `<button class="tile" onclick="FROM_SESSION=false;startPhrase('${b.kind}','${b.id}')"${fini?' style="opacity:.72"':''}>
     <div class="ic">${b.kind==='moule'?'🧱':'🗣️'}</div>
     <div class="body"><div class="t">${b.t}</div><div class="d">${sub}</div></div>
-    <div class="badge zero">${n}</div></button>`;
+    <div class="badge ${fini?'':'zero'}">${fini?'✓':(vu?vu+'/'+n:n)}</div></button>`;
 }
 
 let P=null;
@@ -1224,6 +1229,9 @@ function renderBilan(day){
       <span class="vfr">${s[0]}<div class="sub" style="font-weight:600;color:var(--muted)">${s[1]}</div></span>
       <button class="spk sm" onclick="speak('${s[2]}')">🔊</button></div>`).join('')}
     <div class="card mt center sub">Objectif de la semaine atteint : <b style="color:var(--txt)">saluer → te présenter → dire ce que tu veux</b>. C'est déjà une conversation.</div>
+    <div class="card sub">Le parcours n'a pas tout placé : <b style="color:var(--txt)">les suites t'attendent dans 💬 Parler</b>
+    — dire pardon et au revoir, « toi » au masculin et au féminin, pourquoi / qui / quand / combien,
+    faire ralentir l'autre, et les négations des deux moules. Les tuiles sans ✓ sont celles que tu n'as pas encore ouvertes.</div>
     <button class="btn" onclick="finishBilan()">✅ J'ai tout dit à voix haute</button>
     ${FROM_SESSION?'':`<button class="btn ghost mt" onclick="setView('home')">Retour</button>`}`;
 }

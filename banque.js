@@ -21,12 +21,12 @@
 'use strict';
 
 function BQ() {
-  if (!S.bq) S.bq = { c: {}, seeded: false, taille: 10, rythme: 5, blocs: {} };
+  if (!S.bq) S.bq = { c: {}, seeded: false, taille: 10, rythme: 3, blocs: {} };
   const b = S.bq;
   if (!b.c) b.c = {};
   if (!b.blocs) b.blocs = {};
   if (!b.taille) b.taille = 10;
-  if (!b.rythme) b.rythme = 5;
+  if (!b.rythme) b.rythme = 3;
   return b;
 }
 /* Le rythme pilote AUSSI le reste de l'app : nouvelles cartes du
@@ -45,10 +45,14 @@ function bqAll() {
   /* Le Quotidien d'abord : ses entrées portent la prononciation. */
   if (window.QUOT) QUOT.scenes.forEach(sc => sc.items.forEach((it, k) =>
     push({ id: 'q:' + sc.id + ':' + k, az: it.az, fr: it.fr, ar: it.ar, pr: it.pr, th: sc.t, src: 'Quotidien' })));
+  /* Les blocs ont été scindés : on adresse chaque item par son bloc
+     D'ORIGINE (src) et son décalage (off), pour qu'une révision déjà
+     faite ne soit pas perdue par le découpage. */
   if (window.BLOCS) BLOCS.forEach(b => {
-    (b.items || []).forEach((x, k) => push({ id: 'b:' + b.id + ':' + k, az: x.az, fr: x.fr, ar: x.ar, th: b.t, src: 'Parler' }));
-    (b.slots || []).forEach((sl, k) => sl.full && push({ id: 'bs:' + b.id + ':' + k, az: sl.full.az, fr: sl.fr, ar: sl.full.ar, th: b.t, src: 'Parler' }));
-    if (b.neg) push({ id: 'bn:' + b.id, az: b.neg.az, fr: b.neg.fr, ar: b.neg.ar, th: b.t, src: 'Parler' });
+    const base = b.src || b.id, off = b.off || 0;
+    (b.items || []).forEach((x, k) => push({ id: 'b:' + base + ':' + (off + k), az: x.az, fr: x.fr, ar: x.ar, th: b.t, src: 'Parler' }));
+    (b.slots || []).forEach((sl, k) => sl.full && push({ id: 'bs:' + base + ':' + (off + k), az: sl.full.az, fr: sl.fr, ar: sl.full.ar, th: b.t, src: 'Parler' }));
+    if (b.neg) push({ id: 'bn:' + base, az: b.neg.az, fr: b.neg.fr, ar: b.neg.ar, th: b.t, src: 'Parler' });
   });
   if (window.MOTS) MOTS.forEach((m, i) =>
     push({ id: 'm:' + i, az: m[0], fr: m[1], ar: m[2], th: m[3], src: 'Socle', mi: i }));
@@ -58,6 +62,15 @@ function bqAll() {
 function bqById(id) { return bqAll().find(x => x.id === id) || null; }
 function bqIn(id) { return !!BQ().c[id]; }
 function bqCount() { return Object.keys(BQ().c).length; }
+/* Combien d'items d'un bloc sont déjà passés en banque — sert à
+   montrer, dans Parler, ce qui reste à ouvrir. */
+function bqBlocVu(b) {
+  const base = b.src || b.id, off = b.off || 0, n = (b.items || b.slots || []).length;
+  let v = 0;
+  for (let k = 0; k < n; k++) if (bqIn('b:' + base + ':' + (off + k)) || bqIn('bs:' + base + ':' + (off + k))) v++;
+  if (b.neg && bqIn('bn:' + base)) v++;
+  return v;
+}
 
 /* ---------- dépôt ---------- */
 function bqAdd(id, silent) {

@@ -352,29 +352,59 @@ window.MOTS = [
    expr  : { id, kind:'expr',  t, note, items:[{az,ar,fr}] }
 */
 window.BLOCS = [
+  /* ⚠️ Blocs SCINDÉS le 2026-12-29, à sa demande : « scinde les blocs
+     longs ». Un bloc de 7 présenté d'un coup, c'était la cause du
+     « trop de mots » du Jour 1. Chaque part fait 2 ou 3 items et
+     porte un titre qui dit ce qu'elle contient — au lieu d'un titre
+     qui en promet sept et n'en donne que trois.
+
+     `src` + `off` gardent l'adresse d'origine de chaque item pour la
+     banque (b:<src>:<off+k>) : scinder ne perd aucune révision déjà
+     faite. Ne pas les retirer en réorganisant. */
   {
-    id:'bghit', kind:'moule', t:'bghit ___ — je veux ___',
+    id:'bghit', kind:'moule', t:'bghit ___ — je veux une chose', src:'bghit', off:0,
     stem:{ az:'bghit', ar:'بغيت', fr:'je veux' },
     note:"Tu gardes le début, tu changes la fin — et tu parles. (Attention : avec <b>ka-</b>, <i>kanbghi</i> veut dire « j'aime ».)",
     slots:[
       { fr:'je veux un café',          full:{ az:'bghit qahwa',       ar:'بغيت قهوة' } },
       { fr:'je veux un thé',           full:{ az:'bghit atay',        ar:'بغيت أتاي' } },
-      { fr:'je veux du pain',          full:{ az:'bghit khubz',       ar:'بغيت خبز'  } },
+      { fr:'je veux du pain',          full:{ az:'bghit khubz',       ar:'بغيت خبز'  } }
+    ]
+  },
+  {
+    id:'bghit2', kind:'moule', t:'bghit ___ — je veux faire', src:'bghit', off:3,
+    stem:{ az:'bghit', ar:'بغيت', fr:'je veux' },
+    note:"Même moule, mais suivi d'un <b>verbe</b> au lieu d'un nom. Le verbe se met à la forme « je » sans le <b>ka-</b> : <i>nakul</i> (je mange) → <i>bghit nakul</i>.",
+    slots:[
       { fr:'je veux manger',           full:{ az:'bghit nakul',       ar:'بغيت ناكل' } },
       { fr:'je veux partir / y aller', full:{ az:'bghit nemshi',      ar:'بغيت نمشي' } },
-      { fr:'je veux dormir',           full:{ az:'bghit n3es',        ar:'بغيت نعس'  } },
+      { fr:'je veux dormir',           full:{ az:'bghit n3es',        ar:'بغيت نعس'  } }
+    ]
+  },
+  {
+    id:'bghit3', kind:'moule', t:'bghit ___ — et dire non', src:'bghit', off:6,
+    stem:{ az:'bghit', ar:'بغيت', fr:'je veux' },
+    note:"La négation <b>encadre</b> : <i>bghit</i> → <b>ma</b> bghit<b>sh</b>. Exactement comme « ne … pas ».",
+    slots:[
       { fr:'je veux boire un thé',     full:{ az:'bghit nshreb atay', ar:'بغيت نشرب أتاي' } }
     ],
     neg:{ fr:'je ne veux pas', az:'ma bghitsh', ar:'ما بغيتش' }
   },
   {
-    id:'3ndi', kind:'moule', t:'3ndi ___ — j\'ai ___',
+    id:'3ndi', kind:'moule', t:'3ndi ___ — j\'ai une chose', src:'3ndi', off:0,
     stem:{ az:'3ndi', ar:'عندي', fr:'j\'ai' },
-    note:"Négation : on <b>encadre</b>, comme « ne … pas ». <i>3ndi</i> → <b>ma</b> 3ndi<b>sh</b> = je n'ai pas.",
+    note:"L'arabe n'a pas de verbe « avoir » : <i>3ndi</i> veut dire « chez moi ». Change la fin et tu conjugues : <b>3ndek</b> (tu as), <b>3ndu</b> (il a).",
     slots:[
       { fr:'j\'ai le temps',     full:{ az:'3ndi lwqt',   ar:'عندي الوقت' } },
       { fr:'j\'ai de l\'argent', full:{ az:'3ndi flus',   ar:'عندي فلوس'  } },
-      { fr:'j\'ai du travail',   full:{ az:'3ndi khedma', ar:'عندي خدمة'  } },
+      { fr:'j\'ai du travail',   full:{ az:'3ndi khedma', ar:'عندي خدمة'  } }
+    ]
+  },
+  {
+    id:'3ndi2', kind:'moule', t:'3ndi ___ — et je n\'ai pas', src:'3ndi', off:3,
+    stem:{ az:'3ndi', ar:'عندي', fr:'j\'ai' },
+    note:"Négation : on <b>encadre</b>, comme « ne … pas ». <i>3ndi</i> → <b>ma</b> 3ndi<b>sh</b> = je n'ai pas.",
+    slots:[
       { fr:'j\'ai une question', full:{ az:'3ndi su2al',  ar:'عندي سؤال'  } },
       { fr:'j\'ai un ami',       full:{ az:'3ndi sa7bi',  ar:'عندي صاحبي' } }
     ],
@@ -382,70 +412,118 @@ window.BLOCS = [
   },
 
   {
-    id:'bonjour', kind:'expr', t:'Dire bonjour',
-    note:'Les premiers mots que tes potes attendent de toi.',
+    id:'bonjour', kind:'expr', t:'Dire bonjour', src:'bonjour', off:0,
+    note:'Les deux premiers mots que tes potes attendent de toi.',
     items:[
       { az:'salam',        ar:'سلام',       fr:'salut / bonjour' },
-      { az:'salam 3likum', ar:'سلام عليكم', fr:'bonjour (à vous)' },
+      { az:'salam 3likum', ar:'سلام عليكم', fr:'bonjour (à vous)' }
+    ]
+  },
+  {
+    id:'bonjour2', kind:'expr', t:'Bonjour selon l\'heure', src:'bonjour', off:2,
+    note:'On te répondra <b>sba7 nnur</b> — « matin de lumière ». La réponse monte toujours d\'un cran.',
+    items:[
       { az:'sba7 lkhir',   ar:'صباح الخير', fr:'bonjour (le matin)' },
       { az:'msa lkhir',    ar:'مساء الخير', fr:'bonsoir' }
     ]
   },
   {
-    id:'cava', kind:'expr', t:'Demander « ça va ? »',
-    note:'kif <b>dayr</b> à un homme, kif <b>dayra</b> à une femme — l\'accord se sent tout de suite.',
+    id:'base', kind:'expr', t:'Oui, non, d\'accord', src:'base', off:0,
+    note:'Trois mots qui répondent à presque tout.',
+    items:[
+      { az:'ah / iyeh', ar:'آه',    fr:'oui' },
+      { az:'la',        ar:'لا',    fr:'non' },
+      { az:'wakha',     ar:'واخا',  fr:'d\'accord / OK' }
+    ]
+  },
+  {
+    id:'base2', kind:'expr', t:'Merci et s\'il te plaît', src:'base', off:3,
+    note:'<b>3afak</b> ne veut pas dire « s\'il te plaît » mais « que tu sois excusé » : on s\'excuse d\'avance du dérangement.',
+    items:[
+      { az:'shukran',   ar:'شكرا',  fr:'merci' },
+      { az:'3afak',     ar:'عفاك',  fr:'s\'il te plaît' }
+    ]
+  },
+  {
+    id:'base3', kind:'expr', t:'Pardon et au revoir', src:'base', off:5,
+    note:'<b>bslama</b> = « avec le salut » : on souhaite que l\'autre arrive intact.',
+    items:[
+      { az:'smeh li',   ar:'سمح لي',fr:'pardon / excuse-moi' },
+      { az:'bslama',    ar:'بسلامة',fr:'au revoir' }
+    ]
+  },
+  {
+    id:'cava', kind:'expr', t:'Demander « ça va ? »', src:'cava', off:0,
+    note:'Question et réponse sont le <b>même mot</b> : seule l\'intonation change. Littéralement « pas de mal ? ».',
     items:[
       { az:'labas ?',              ar:'لاباس؟',        fr:'ça va ?' },
-      { az:'labas',                ar:'لاباس',         fr:'ça va (bien)' },
+      { az:'labas',                ar:'لاباس',         fr:'ça va (bien)' }
+    ]
+  },
+  {
+    id:'cava2', kind:'expr', t:'« Comment vas-tu ? »', src:'cava', off:2,
+    note:'kif <b>dayr</b> à un homme, kif <b>dayra</b> à une femme — l\'accord se sent tout de suite.',
+    items:[
       { az:'kif dayr ?',           ar:'كيف داير؟',     fr:'comment vas-tu ? (à un homme)' },
       { az:'kif dayra ?',          ar:'كيف دايرة؟',    fr:'comment vas-tu ? (à une femme)' },
       { az:'bikhir, l7amdulillah', ar:'بخير الحمد لله',fr:'bien, Dieu merci' }
     ]
   },
   {
-    id:'moi', kind:'expr', t:'Parler de toi',
-    note:'De quoi te présenter en dix secondes.',
+    id:'moi', kind:'expr', t:'Te présenter', src:'moi', off:0,
+    note:'De quoi te présenter en dix secondes. Pas de verbe « être » : <i>smiti Thomas</i> = « mon nom Thomas ».',
     items:[
       { az:'ana...',         ar:'أنا',          fr:'moi… / je suis…' },
       { az:'smiti...',       ar:'سميتي',        fr:'je m\'appelle…' },
-      { az:'ana men fransa', ar:'أنا من فرنسا', fr:'je viens de France' },
+      { az:'ana men fransa', ar:'أنا من فرنسا', fr:'je viens de France' }
+    ]
+  },
+  {
+    id:'moi2', kind:'expr', t:'Dire « toi »', src:'moi', off:3,
+    note:'Un seul son de différence, et le genre change. C\'est la première chose qu\'on remarque chez un étranger.',
+    items:[
       { az:'nta',            ar:'نتا',          fr:'toi (à un homme)' },
       { az:'nti',            ar:'نتي',          fr:'toi (à une femme)' }
     ]
   },
   {
-    id:'questions', kind:'expr', t:'Les mots-questions',
-    note:'Sept mots qui ouvrent presque toutes les phrases.',
+    id:'questions', kind:'expr', t:'Quoi, où, comment', src:'questions', off:0,
+    note:'Tous ces mots contiennent <b>ash</b> أش (quoi) : kif-<b>ash</b>, 3l-<b>ash</b>, sh-7al. Une seule brique, six questions.',
     items:[
       { az:'shnu / ash', ar:'شنو',   fr:'quoi' },
       { az:'fin',        ar:'فين',   fr:'où' },
-      { az:'kifash',     ar:'كيفاش', fr:'comment' },
+      { az:'kifash',     ar:'كيفاش', fr:'comment' }
+    ]
+  },
+  {
+    id:'questions2', kind:'expr', t:'Pourquoi, qui', src:'questions', off:3,
+    note:'<b>3lash</b> = « sur quoi », exactement comme « <b>pour</b>-quoi » en français.',
+    items:[
       { az:'3lash',      ar:'علاش',  fr:'pourquoi' },
-      { az:'shkun',      ar:'شكون',  fr:'qui' },
+      { az:'shkun',      ar:'شكون',  fr:'qui' }
+    ]
+  },
+  {
+    id:'questions3', kind:'expr', t:'Quand, combien', src:'questions', off:5,
+    note:'<b>sh7al</b> = « quel état » — le mot le plus utile du souk.',
+    items:[
       { az:'imta',       ar:'إمتى',  fr:'quand' },
       { az:'sh7al',      ar:'شحال',  fr:'combien' }
     ]
   },
   {
-    id:'base', kind:'expr', t:'Oui, non, merci',
-    note:'Le minimum vital de la politesse.',
-    items:[
-      { az:'ah / iyeh', ar:'آه',    fr:'oui' },
-      { az:'la',        ar:'لا',    fr:'non' },
-      { az:'wakha',     ar:'واخا',  fr:'d\'accord / OK' },
-      { az:'shukran',   ar:'شكرا',  fr:'merci' },
-      { az:'3afak',     ar:'عفاك',  fr:'s\'il te plaît' },
-      { az:'smeh li',   ar:'سمح لي',fr:'pardon / excuse-moi' },
-      { az:'bslama',    ar:'بسلامة',fr:'au revoir' }
-    ]
-  },
-  {
-    id:'debrouille', kind:'expr', t:'Se débrouiller en conversation',
-    note:'Quand tu es largué : ces phrases te sauvent et font ralentir l\'autre.',
+    id:'debrouille', kind:'expr', t:'Dire que tu ne sais pas', src:'debrouille', off:0,
+    note:'La négation encadre le verbe : <b>ma</b> kan3ref<b>sh</b>. Ces trois phrases te gardent dans la conversation.',
     items:[
       { az:'kan3ref',        ar:'كنعرف',      fr:'je sais' },
       { az:'ma kan3refsh',   ar:'ما كنعرفش',  fr:'je ne sais pas' },
-      { az:'ma fhemtsh',     ar:'ما فهمتش',   fr:'je n\'ai pas compris' },
+      { az:'ma fhemtsh',     ar:'ما فهمتش',   fr:'je n\'ai pas compris' }
+    ]
+  },
+  {
+    id:'debrouille2', kind:'expr', t:'Faire ralentir l\'autre', src:'debrouille', off:3,
+    note:'Plus utile que « répète » : souvent tu connais les mots, c\'est le débit qui t\'a eu.',
+    items:[
       { az:'3awed 3afak',    ar:'عاود عفاك',  fr:'répète s\'il te plaît' },
       { az:'bshwiya 3afak',  ar:'بشوية عفاك', fr:'plus lentement s\'il te plaît' },
       { az:'ana kant3allem', ar:'أنا كنتعلم', fr:'j\'apprends (le darija)' }
@@ -467,50 +545,49 @@ window.PARCOURS = {
     { n:4, titre:'Tenir une vraie petite conversation', locked:true }
   ],
   jours:[
-    { n:1, titre:'Bonjour !', sub:'Saluer, dire oui/non/merci — et ton tout premier son.',
+    { n:1, titre:'Bonjour !', sub:'Saluer, dire oui/non — et ton tout premier son.',
       activities:[
-        { type:'expr',  id:'bonjour',   t:'Dire bonjour', min:3 },
-        { type:'expr',  id:'base',      t:'Oui, non, merci', min:3 },
+        { type:'expr',  id:'bonjour',   t:'Dire bonjour', min:2 },
+        { type:'expr',  id:'base',      t:'Oui, non, d\'accord', min:3 },
         { type:'son',   i:0,            t:'Le son خ (kh) — tu l\'as déjà', min:4 },
         { type:'alpha', letters:[0,1],  t:'Lettres du jour : ا ب', min:8 }
       ] },
-    { n:2, titre:'Comment ça va ?', sub:'Demander des nouvelles — et ta première phrase à toi.',
+    { n:2, titre:'Comment ça va ?', sub:'Demander des nouvelles, saluer selon l\'heure.',
       activities:[
-        { type:'expr',  id:'cava',      t:'« Ça va ? »', min:3 },
-        { type:'moule', id:'bghit',     t:'Fabriquer : je veux…', min:6 },
+        { type:'expr',  id:'cava',      t:'« Ça va ? »', min:2 },
+        { type:'expr',  id:'bonjour2',  t:'Bonjour selon l\'heure', min:2 },
         { type:'son',   i:1,            t:'Le son غ (gh) — ton R français', min:4 },
         { type:'alpha', letters:[2,3],  t:'Lettres du jour : ت ث', min:8 },
-        { type:'mots',                  t:'Réviser les mots', min:5 }
+        { type:'mots',                  t:'Une série dans ta banque', min:4 }
       ] },
-    { n:3, titre:'Je veux…', sub:'Tu construis des phrases, tu poses des questions.',
+    { n:3, titre:'Je veux…', sub:'Ton premier moule : une structure, dix phrases.',
       activities:[
-        { type:'moule', id:'bghit',     t:'Je veux… (+ « je ne veux pas »)', min:6 },
-        { type:'expr',  id:'questions', t:'Les mots-questions', min:4 },
+        { type:'moule', id:'bghit',     t:'Je veux… une chose', min:4 },
+        { type:'expr',  id:'base2',     t:'Merci et s\'il te plaît', min:2 },
         { type:'son',   i:2,            t:'Le son ح (7) — le H chaud', min:4 },
         { type:'alpha', letters:[24,27],t:'Lettres du jour : ن ي', min:8 },
-        { type:'mots',                  t:'Réviser les mots', min:5 }
+        { type:'mots',                  t:'Une série dans ta banque', min:4 }
       ] },
     { n:4, titre:'Moi, je m\'appelle…', sub:'Te présenter, dire ce que tu as.',
       activities:[
-        { type:'expr',  id:'moi',       t:'Parler de toi', min:4 },
-        { type:'moule', id:'3ndi',      t:'Fabriquer : j\'ai…', min:6 },
+        { type:'expr',  id:'moi',       t:'Te présenter', min:3 },
+        { type:'moule', id:'3ndi',      t:'J\'ai… une chose', min:4 },
         { type:'son',   i:3,            t:'Le son ع (3) — le boss', min:5 },
         { type:'alpha', letters:[7,8],  t:'Lettres du jour : د ذ', min:8 },
-        { type:'mots',                  t:'Réviser les mots', min:5 }
+        { type:'mots',                  t:'Une série dans ta banque', min:4 }
       ] },
-    { n:5, titre:'J\'ai / je n\'ai pas', sub:'Tu encadres le verbe avec « ma … sh ».',
+    { n:5, titre:'Poser des questions', sub:'Trois mots qui ouvrent presque toutes les phrases.',
       activities:[
-        { type:'moule', id:'3ndi',      t:'J\'ai… (+ « je n\'ai pas »)', min:6 },
-        { type:'expr',  id:'debrouille',t:'Se débrouiller', min:4 },
+        { type:'expr',  id:'questions', t:'Quoi, où, comment', min:3 },
+        { type:'moule', id:'bghit2',    t:'Je veux… faire quelque chose', min:4 },
         { type:'son',   i:4,            t:'Le son ق (9/q) — le K du fond', min:5 },
         { type:'alpha', letters:[9,10], t:'Lettres du jour : ر ز', min:8 },
-        { type:'mots',                  t:'Réviser les mots', min:5 }
+        { type:'mots',                  t:'Une série dans ta banque', min:4 }
       ] },
-    { n:6, titre:'Se débrouiller', sub:'Tu recombines tout ce que tu sais déjà.',
+    { n:6, titre:'Se débrouiller', sub:'Rester dans la conversation quand elle te dépasse.',
       activities:[
-        { type:'expr',  id:'debrouille',t:'Se débrouiller', min:4 },
-        { type:'moule', id:'bghit',     t:'Je veux…', min:5 },
-        { type:'moule', id:'3ndi',      t:'J\'ai…', min:5 },
+        { type:'expr',  id:'debrouille',t:'Dire que tu ne sais pas', min:3 },
+        { type:'expr',  id:'cava2',     t:'« Comment vas-tu ? »', min:3 },
         { type:'son',   i:5,            t:'Le son ص (S) — le S lourd', min:5 },
         { type:'alpha', letters:[26],   t:'Lettre du jour : و', min:6 }
       ] },
@@ -518,7 +595,7 @@ window.PARCOURS = {
       activities:[
         { type:'son',      i:6,         t:'Le son ط (T) — le T lourd', min:5 },
         { type:'alphaquiz',letters:[0,1,2,3,24,27,7,8,9,10,26], t:'Quiz : les 11 lettres de la semaine', min:6 },
-        { type:'mots',                  t:'Grande révision', min:8 },
+        { type:'mots',                  t:'Une série dans ta banque', min:5 },
         { type:'bilan',                 t:'Bilan de la Semaine 1', min:5 }
       ] }
   ]
